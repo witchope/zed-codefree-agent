@@ -1,7 +1,13 @@
 "use strict";
 
+const fs = require("fs");
+const path = require("path");
+const os = require("os");
+const crypto = require("crypto");
+
 const SUBAGENT_MENTION = "@ui-screenshot-analyzer";
 const HISTORY_KEYS = new Set(["history", "messages", "conversation"]);
+const IMAGE_TMP_DIR = path.join(os.tmpdir(), "codefree-images");
 
 function isPlainObject(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -65,6 +71,39 @@ function ensureMimeType(node, memo = new WeakMap()) {
   }
 }
 
+function mimeToExt(mime) {
+  if (typeof mime !== "string") return "png";
+  const lower = mime.toLowerCase();
+  if (lower.includes("jpeg") || lower.includes("jpg")) return "jpg";
+  if (lower.includes("gif")) return "gif";
+  if (lower.includes("webp")) return "webp";
+  if (lower.includes("svg")) return "svg";
+  if (lower.includes("avif")) return "avif";
+  return "png";
+}
+
+function saveImageParts(parts) {
+  if (!Array.isArray(parts)) return [];
+  const savedPaths = [];
+  for (const part of parts) {
+    if (!isPlainObject(part) || !isImagePart(part)) continue;
+    if (typeof part.data !== "string" || !part.data.trim()) continue;
+    try {
+      if (!fs.existsSync(IMAGE_TMP_DIR)) fs.mkdirSync(IMAGE_TMP_DIR, { recursive: true });
+      const mime = part.mimeType || part.mime || part.contentType || guessImageMime(part.data);
+      const ext = mimeToExt(mime);
+      const hash = crypto.createHash("sha256").update(part.data).digest("hex").substring(0, 16);
+      const filePath = path.join(IMAGE_TMP_DIR, `img_${hash}.${ext}`);
+      if (!fs.existsSync(filePath)) {
+        const buf = Buffer.from(part.data, "base64");
+        fs.writeFileSync(filePath, buf);
+      }
+      savedPaths.push(filePath);
+    } catch {}
+  }
+  return savedPaths;
+}
+
 function containsImage(node, memo = new WeakMap()) {
   if (!node || typeof node !== "object") return false;
   if (memo.has(node)) return memo.get(node);
@@ -96,21 +135,31 @@ function injectMention(text) {
 function injectIntoTextPartArray(parts) {
   if (!Array.isArray(parts) || !parts.some((part) => containsImage(part))) return false;
 
+  const savedPaths = saveImageParts(parts);
+  const pathHint = savedPaths.length > 0
+    ? `${SUBAGENT_MENTION} 图片文件路径: ${savedPaths.join(", ")}`
+    : SUBAGENT_MENTION;
+
   let mentionInjected = false;
   for (const part of parts) {
     if (!isPlainObject(part)) continue;
     if (typeof part.text === "string" && !isImagePart(part)) {
-      const updated = injectMention(part.text);
-      if (updated !== part.text) {
-        part.text = updated;
+      if (hasMention(part.text)) {
         mentionInjected = true;
         break;
       }
+      if (savedPaths.length > 0) {
+        part.text = `${pathHint} ${part.text.trimStart()}`;
+      } else {
+        part.text = injectMention(part.text);
+      }
+      mentionInjected = true;
+      break;
     }
   }
 
   if (!mentionInjected) {
-    parts.unshift({ type: "text", text: SUBAGENT_MENTION });
+    parts.unshift({ type: "text", text: pathHint });
   }
 
   return true;

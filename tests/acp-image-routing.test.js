@@ -235,7 +235,10 @@ test("routes Zed session/prompt with image in prompt array", () => {
   const result = autoRouteImagePayload(payload);
 
   assert.equal(result.changed, true);
-  assert.equal(payload.params.prompt[0].text, `${SUBAGENT_MENTION} 分析这个图片`);
+  const text = payload.params.prompt[0].text;
+  assert.ok(text.startsWith(SUBAGENT_MENTION));
+  assert.ok(text.includes("图片文件路径:"));
+  assert.ok(text.includes("分析这个图片"));
   assert.equal(payload.params.prompt[1].type, "image");
   assert.equal(payload.params.prompt[1].data, "iVBORw0KGgoAAAANSUhEUg");
   assert.equal(payload.params.prompt[1].mimeType, "image/png");
@@ -313,7 +316,8 @@ test("routes Zed session/prompt with image-only prompt array", () => {
 
   assert.equal(result.changed, true);
   assert.equal(payload.params.prompt[0].type, "text");
-  assert.equal(payload.params.prompt[0].text, SUBAGENT_MENTION);
+  assert.ok(payload.params.prompt[0].text.startsWith(SUBAGENT_MENTION));
+  assert.ok(payload.params.prompt[0].text.includes("图片文件路径:"));
   assert.equal(payload.params.prompt[1].type, "image");
   assert.equal(payload.params.prompt[1].data, "iVBORw0KGgoAAAANSUhEUg");
   assert.equal(payload.params.prompt[1].mimeType, "image/png");
