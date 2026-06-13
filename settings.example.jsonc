@@ -1,0 +1,10 @@
+{
+  "agent_servers": {
+    "codefree-o": {
+      "type": "custom",
+      "command": "/Users/maxwell/Developer/codefree/zed-codefree-agent/bin/run-codefree-acp.sh",
+      "args": [],
+      "env": {}
+    }
+  }
+}

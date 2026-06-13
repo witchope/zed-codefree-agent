@@ -1,0 +1,33 @@
+id = "codefree-agent"
+name = "CodeFree Agent"
+version = "0.1.1"
+schema_version = 1
+description = "Local Zed agent launcher for codefree-o via ACP."
+repository = "https://www.npmjs.com/package/@srdcloud/codefree-o"
+authors = ["Maxwell", "OpenAI Codex"]
+themes = []
+icon_themes = []
+languages = []
+capabilities = []
+
+[lib]
+
+[context_servers]
+
+[agent_servers]
+
+[agent_servers.codefree-o]
+name = "CodeFree O"
+icon = "icons/codefree.svg"
+
+[agent_servers.codefree-o.targets.darwin-x86_64]
+archive = "file:///Users/maxwell/Developer/codefree/zed-codefree-agent/dist/codefree-o-acp-unix.tar.gz"
+cmd = "./bin/run-codefree-acp.sh"
+sha256 = "b855429bd6488960fede6ee51de7b33f7e4dbc5353b60798286b18acd20a6032"
+
+[agent_servers.codefree-o.targets.darwin-aarch64]
+archive = "file:///Users/maxwell/Developer/codefree/zed-codefree-agent/dist/codefree-o-acp-unix.tar.gz"
+cmd = "./bin/run-codefree-acp.sh"
+sha256 = "b855429bd6488960fede6ee51de7b33f7e4dbc5353b60798286b18acd20a6032"
+
+[slash_commands]
