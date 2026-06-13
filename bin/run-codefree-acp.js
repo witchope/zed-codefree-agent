@@ -30,6 +30,10 @@ const {
   parseOptionsFromText,
   buildTextPermissionRequest,
 } = require("./acp-question-routing");
+const {
+  transformSlashCommandPrompt,
+  cleanupSession: cleanupSkillSession,
+} = require("./acp-skill-routing");
 
 const QUESTION_MCP_SERVER_NAME = "question-mcp";
 
@@ -95,6 +99,11 @@ function transformClientLine(lineText, clientWriter, childStdin) {
   }
 
   let clientPayloadModified = false;
+
+  if (transformSlashCommandPrompt(payload)) {
+    debugLog(`slash-command: transformed prompt to skill invocation`);
+    clientPayloadModified = true;
+  }
 
   if (payload.method === "session/new") {
     const mcpServers = payload.params?.mcpServers || [];
