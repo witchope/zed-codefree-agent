@@ -4,7 +4,7 @@ const readline = require("readline");
 
 const TOOL_DEFINITION = {
   name: "question",
-  description: "Ask the user a question with selectable options. ALWAYS use this tool instead of listing options in plain text when you need the user to choose from multiple options. For example, if you would write '1. React 2. Vue 3. Angular' or 'Do you prefer A or B?', use this tool instead. The user will see clickable buttons for each option, which is much better UX than typing. Do NOT write numbered lists of choices in your text - use this tool.",
+  description: "Present clickable choice buttons to the user when they need to PICK ONE option from a discrete set of choices. Use ONLY when: (1) you need the user to select from 2+ distinct alternatives (e.g. 'Which framework: React, Vue, or Angular?'), (2) you need a yes/no/other decision, or (3) you need the user to pick a specific item from a list. Do NOT use this tool for: simple follow-up questions, clarifications, open-ended questions, or when you just want more details. For those, ask directly in your text response. Example GOOD use: 'Which database should we use?' with options PostgreSQL/MySQL/MongoDB. Example BAD use: 'What specifically is the problem?' or 'Can you tell me more?' - these should be plain text.",
   inputSchema: {
     type: "object",
     properties: {
