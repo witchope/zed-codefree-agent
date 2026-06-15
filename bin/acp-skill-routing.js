@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const SKILLS_DIR = path.join(
-  process.env.HOME || process.env.USERPROFILE,
+  process.env.HOME || process.env.USERPROFILE || process.env.HOMEPATH || "C:\\",
   ".agents",
   "skills",
 );

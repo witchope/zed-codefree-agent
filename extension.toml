@@ -23,11 +23,31 @@ icon = "icons/codefree.svg"
 [agent_servers.codefree-o.targets.darwin-x86_64]
 archive = "file:///Users/maxwell/Developer/codefree/zed-codefree-agent/dist/codefree-o-acp-unix.tar.gz"
 cmd = "./bin/run-codefree-acp.sh"
-sha256 = "b855429bd6488960fede6ee51de7b33f7e4dbc5353b60798286b18acd20a6032"
+sha256 = "07ce0f3633b2bc442e460e4131cdfafd13b5203fe437c2e69a08c0fe4edf27ab"
 
 [agent_servers.codefree-o.targets.darwin-aarch64]
 archive = "file:///Users/maxwell/Developer/codefree/zed-codefree-agent/dist/codefree-o-acp-unix.tar.gz"
 cmd = "./bin/run-codefree-acp.sh"
-sha256 = "b855429bd6488960fede6ee51de7b33f7e4dbc5353b60798286b18acd20a6032"
+sha256 = "07ce0f3633b2bc442e460e4131cdfafd13b5203fe437c2e69a08c0fe4edf27ab"
+
+[agent_servers.codefree-o.targets.linux-x86_64]
+archive = "file:///Users/maxwell/Developer/codefree/zed-codefree-agent/dist/codefree-o-acp-unix.tar.gz"
+cmd = "./bin/run-codefree-acp.sh"
+sha256 = "07ce0f3633b2bc442e460e4131cdfafd13b5203fe437c2e69a08c0fe4edf27ab"
+
+[agent_servers.codefree-o.targets.linux-aarch64]
+archive = "file:///Users/maxwell/Developer/codefree/zed-codefree-agent/dist/codefree-o-acp-unix.tar.gz"
+cmd = "./bin/run-codefree-acp.sh"
+sha256 = "07ce0f3633b2bc442e460e4131cdfafd13b5203fe437c2e69a08c0fe4edf27ab"
+
+[agent_servers.codefree-o.targets.windows-x86_64]
+archive = "file:///Users/maxwell/Developer/codefree/zed-codefree-agent/dist/codefree-o-acp-windows.tar.gz"
+cmd = "bin\\run-codefree-acp.cmd"
+sha256 = "9a6c2d388ce4d0abb4caf2269fbf7c927a68ce164b3dc58c7d2bb1368e997e7c"
+
+[agent_servers.codefree-o.targets.windows-arm64]
+archive = "file:///Users/maxwell/Developer/codefree/zed-codefree-agent/dist/codefree-o-acp-windows.tar.gz"
+cmd = "bin\\run-codefree-acp.cmd"
+sha256 = "9a6c2d388ce4d0abb4caf2269fbf7c927a68ce164b3dc58c7d2bb1368e997e7c"
 
 [slash_commands]
